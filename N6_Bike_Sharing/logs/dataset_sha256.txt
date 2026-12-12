@@ -1,0 +1,3 @@
+0a2e81eacd7bf3890712de8f2a1b56bda985c17d9e61b08acf5e7c7ec9f20eb0  data/zips/202401-citibike-tripdata.zip
+f0209d02b862ec7422ea251f55626c007c8289adb62230e870ed7da24ef77f05  data/zips/202402-citibike-tripdata.zip
+d1a58caa37a66bbe6477680f3fba283f6f638475855591a4a2e8b73dc4cf8470  data/zips/202403-citibike-tripdata.zip

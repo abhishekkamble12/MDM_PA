@@ -1,0 +1,420 @@
+Picked up JAVA_TOOL_OPTIONS: --enable-preview
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Picked up JAVA_TOOL_OPTIONS: --enable-preview
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Apache Hive (version 4.2.1)
+Driver: Hive JDBC (version 4.2.1)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+Beeline version 4.2.1 by Apache Hive
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144824_75c03ae1-8f46-44f1-b109-13471541dd9f): CREATE DATABASE IF NOT EXISTS n6_bike
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144824_75c03ae1-8f46-44f1-b109-13471541dd9f); Time taken: 0.943 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144824_75c03ae1-8f46-44f1-b109-13471541dd9f): CREATE DATABASE IF NOT EXISTS n6_bike
+INFO  : Completed executing command(queryId=root_20261211144824_75c03ae1-8f46-44f1-b109-13471541dd9f); Time taken: 0.001 seconds
+No rows affected (1.088 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144825_fe1bb930-997c-4ae5-b777-fe7f1291217c): USE n6_bike
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144825_fe1bb930-997c-4ae5-b777-fe7f1291217c); Time taken: 0.081 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144825_fe1bb930-997c-4ae5-b777-fe7f1291217c): USE n6_bike
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144825_fe1bb930-997c-4ae5-b777-fe7f1291217c); Time taken: 0.008 seconds
+No rows affected (0.126 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144825_0135f38f-fedb-47c2-8e4c-bcc1de8b0356): DROP TABLE IF EXISTS raw_trips
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144825_0135f38f-fedb-47c2-8e4c-bcc1de8b0356); Time taken: 0.172 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144825_0135f38f-fedb-47c2-8e4c-bcc1de8b0356): DROP TABLE IF EXISTS raw_trips
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144825_0135f38f-fedb-47c2-8e4c-bcc1de8b0356); Time taken: 0.35 seconds
+No rows affected (0.531 seconds)
+0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211144826_8954ecb9-2bc2-4134-9dd9-8825c40b1213): CREATE EXTERNAL TABLE raw_trips (ride_id STRING, started_at STRING, ended_at STRING, start_id STRING, start_name STRING, end_id STRING, end_name STRING, rider STRING, start_ms BIGINT, end_ms BIGINT, source_month STRING)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' STORED AS TEXTFILE LOCATION '/user/root/n6_bike/raw'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144826_8954ecb9-2bc2-4134-9dd9-8825c40b1213); Time taken: 0.03 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144826_8954ecb9-2bc2-4134-9dd9-8825c40b1213): CREATE EXTERNAL TABLE raw_trips (ride_id STRING, started_at STRING, ended_at STRING, start_id STRING, start_name STRING, end_id STRING, end_name STRING, rider STRING, start_ms BIGINT, end_ms BIGINT, source_month STRING)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' STORED AS TEXTFILE LOCATION '/user/root/n6_bike/raw'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144826_8954ecb9-2bc2-4134-9dd9-8825c40b1213); Time taken: 0.166 seconds
+No rows affected (0.209 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144826_6856f946-27ab-40b4-8c4d-7331b96e0e92): DROP TABLE IF EXISTS trips
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144826_6856f946-27ab-40b4-8c4d-7331b96e0e92); Time taken: 0.016 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144826_6856f946-27ab-40b4-8c4d-7331b96e0e92): DROP TABLE IF EXISTS trips
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144826_6856f946-27ab-40b4-8c4d-7331b96e0e92); Time taken: 0.192 seconds
+No rows affected (0.221 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144826_c1b4329f-82eb-4c70-9f23-5cd73f1f024c): CREATE TABLE trips (ride_id STRING, started_at STRING, ended_at STRING, start_id STRING, start_name STRING, end_id STRING, end_name STRING, rider STRING, duration DOUBLE) PARTITIONED BY (month STRING) STORED AS PARQUET
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144826_c1b4329f-82eb-4c70-9f23-5cd73f1f024c); Time taken: 0.009 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144826_c1b4329f-82eb-4c70-9f23-5cd73f1f024c): CREATE TABLE trips (ride_id STRING, started_at STRING, ended_at STRING, start_id STRING, start_name STRING, end_id STRING, end_name STRING, rider STRING, duration DOUBLE) PARTITIONED BY (month STRING) STORED AS PARQUET
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144826_c1b4329f-82eb-4c70-9f23-5cd73f1f024c); Time taken: 0.034 seconds
+No rows affected (0.053 seconds)
+0: jdbc:hive2://localhost:10000> No rows affected (0.008 seconds)
+0: jdbc:hive2://localhost:10000> No rows affected (0.005 seconds)
+0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211144827_78137bcd-66b7-49a7-b2d0-e55fefb33585): INSERT OVERWRITE TABLE trips PARTITION(month)
+SELECT ride_id, started_at, ended_at, start_id, start_name, end_id, end_name, rider, (end_ms-start_ms)/60000.0, source_month FROM raw_trips WHERE end_ms-start_ms BETWEEN 60000 AND 86400000
+INFO  : No Stats for n6_bike@raw_trips, Columns: start_name, ride_id, start_id, source_month, started_at, end_id, end_name, end_ms, rider, ended_at, start_ms
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:_col0, type:string, comment:null), FieldSchema(name:_col1, type:string, comment:null), FieldSchema(name:_col2, type:string, comment:null), FieldSchema(name:_col3, type:string, comment:null), FieldSchema(name:_col4, type:string, comment:null), FieldSchema(name:_col5, type:string, comment:null), FieldSchema(name:_col6, type:string, comment:null), FieldSchema(name:_col7, type:string, comment:null), FieldSchema(name:_col8, type:double, comment:null), FieldSchema(name:_col9, type:string, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144827_78137bcd-66b7-49a7-b2d0-e55fefb33585); Time taken: 1.367 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144827_78137bcd-66b7-49a7-b2d0-e55fefb33585): INSERT OVERWRITE TABLE trips PARTITION(month)
+SELECT ride_id, started_at, ended_at, start_id, start_name, end_id, end_name, rider, (end_ms-start_ms)/60000.0, source_month FROM raw_trips WHERE end_ms-start_ms BETWEEN 60000 AND 86400000
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211144827_78137bcd-66b7-49a7-b2d0-e55fefb33585
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 5
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:4
+INFO  : Submitting tokens for job: job_local2012604561_0001
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:48:30,124 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:48:36,150 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 12.67 sec
+INFO  : 2026-12-11 14:48:41,168 Stage-1 map = 25%,  reduce = 0%, Cumulative CPU 12.67 sec
+INFO  : 2026-12-11 14:48:42,172 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 21.09 sec
+INFO  : 2026-12-11 14:48:46,190 Stage-1 map = 50%,  reduce = 0%, Cumulative CPU 21.09 sec
+INFO  : 2026-12-11 14:48:47,196 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 28.56 sec
+INFO  : 2026-12-11 14:48:51,206 Stage-1 map = 75%,  reduce = 0%, Cumulative CPU 28.56 sec
+INFO  : 2026-12-11 14:48:52,212 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 35.79 sec
+INFO  : 2026-12-11 14:49:03,235 Stage-1 map = 100%,  reduce = 20%, Cumulative CPU 49.67 sec
+INFO  : 2026-12-11 14:49:11,252 Stage-1 map = 100%,  reduce = 60%, Cumulative CPU 58.22 sec
+INFO  : 2026-12-11 14:49:12,254 Stage-1 map = 100%,  reduce = 80%, Cumulative CPU 58.28 sec
+INFO  : 2026-12-11 14:49:18,265 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 65.34 sec
+INFO  : MapReduce Total cumulative CPU time: 1 minutes 5 seconds 340 msec
+INFO  : Ended Job = job_local2012604561_0001
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Loading data to table n6_bike.trips partition (month=null) from hdfs://localhost:9000/user/hive/warehouse/n6_bike.db/trips/.hive-staging_hive_2026-12-11_14-48-27_009_5267152079436467607-1/-ext-10000
+INFO  : 
+
+INFO  : Time taken to load dynamic partitions:	 0.240 seconds
+INFO  : Time taken for adding to write entity:	 0.002 seconds
+INFO  : Time taken to move files:	 0 ms
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-3:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local313615390_0002
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:49:20,882 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 0.26 sec
+INFO  : MapReduce Total cumulative CPU time: 260 msec
+INFO  : Ended Job = job_local313615390_0002
+INFO  : Starting task [Stage-2:STATS] in serial mode
+INFO  : Executing stats task
+INFO  : Partition {month=2023-12} stats: [numFiles=1, numRows=374, totalSize=47944, rawDataSize=45833, numFilesErasureCoded=0]
+INFO  : Partition {month=2024-01} stats: [numFiles=1, numRows=1887308, totalSize=151291139, rawDataSize=151044980, numFilesErasureCoded=0]
+INFO  : Partition {month=2024-02} stats: [numFiles=1, numRows=2120853, totalSize=169935560, rawDataSize=169728385, numFilesErasureCoded=0]
+INFO  : Partition {month=2024-03} stats: [numFiles=1, numRows=2662224, totalSize=213185254, rawDataSize=212760153, numFilesErasureCoded=0]
+INFO  : StatsTask took 417
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 65.34 sec   HDFS Read: 7919582296 HDFS Write: 1897200579 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-3:  Cumulative CPU: 0.26 sec   HDFS Read: 2105164520 HDFS Write: 1068946177 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 1 minutes 5 seconds 600 msec
+INFO  : Completed executing command(queryId=root_20261211144827_78137bcd-66b7-49a7-b2d0-e55fefb33585); Time taken: 52.939 seconds
+6,670,759 rows affected (54.326 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144921_81a0bf1f-12ba-42df-9d46-7342db09beed): DROP TABLE IF EXISTS stations
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144921_81a0bf1f-12ba-42df-9d46-7342db09beed); Time taken: 0.015 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144921_81a0bf1f-12ba-42df-9d46-7342db09beed): DROP TABLE IF EXISTS stations
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144921_81a0bf1f-12ba-42df-9d46-7342db09beed); Time taken: 0.176 seconds
+No rows affected (0.202 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144921_54772adc-bde8-4b17-9f25-07518622584b): CREATE TABLE stations (station_id STRING, station_name STRING) STORED AS ORC
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144921_54772adc-bde8-4b17-9f25-07518622584b); Time taken: 0.019 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144921_54772adc-bde8-4b17-9f25-07518622584b): CREATE TABLE stations (station_id STRING, station_name STRING) STORED AS ORC
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144921_54772adc-bde8-4b17-9f25-07518622584b); Time taken: 0.072 seconds
+No rows affected (0.105 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144921_adf4cdde-6e43-4b2a-899f-e8c7f606f0a7): INSERT OVERWRITE TABLE stations SELECT station_id, MAX(station_name) FROM (SELECT start_id AS station_id,start_name AS station_name FROM trips UNION ALL SELECT end_id AS station_id,end_name AS station_name FROM trips) s WHERE station_id IS NOT NULL AND station_id != '' GROUP BY station_id
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:station_id, type:string, comment:null), FieldSchema(name:_c1, type:string, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144921_adf4cdde-6e43-4b2a-899f-e8c7f606f0a7); Time taken: 0.518 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144921_adf4cdde-6e43-4b2a-899f-e8c7f606f0a7): INSERT OVERWRITE TABLE stations SELECT station_id, MAX(station_name) FROM (SELECT start_id AS station_id,start_name AS station_name FROM trips UNION ALL SELECT end_id AS station_id,end_name AS station_name FROM trips) s WHERE station_id IS NOT NULL AND station_id != '' GROUP BY station_id
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211144921_adf4cdde-6e43-4b2a-899f-e8c7f606f0a7
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:2
+INFO  : Submitting tokens for job: job_local1328532358_0003
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:49:23,546 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:49:28,551 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 8.45 sec
+INFO  : 2026-12-11 14:49:34,564 Stage-1 map = 100%,  reduce = 67%, Cumulative CPU 15.1 sec
+INFO  : 2026-12-11 14:49:35,566 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 15.22 sec
+INFO  : MapReduce Total cumulative CPU time: 15 seconds 220 msec
+INFO  : Ended Job = job_local1328532358_0003
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Loading data to table n6_bike.stations from hdfs://localhost:9000/user/hive/warehouse/n6_bike.db/stations/.hive-staging_hive_2026-12-11_14-49-21_754_4564153825220273737-1/-ext-10000
+INFO  : Time taken to move files:	 0 ms
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-3:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local600309668_0004
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:49:36,871 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 0.13 sec
+INFO  : MapReduce Total cumulative CPU time: 130 msec
+INFO  : Ended Job = job_local600309668_0004
+INFO  : Starting task [Stage-2:STATS] in serial mode
+INFO  : Executing stats task
+INFO  : Table n6_bike.stations stats: [numFiles=3, numRows=2314, totalSize=27617, rawDataSize=448916, numFilesErasureCoded=0]
+INFO  : StatsTask took 69
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 15.22 sec   HDFS Read: 5440917806 HDFS Write: 2672485627 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-3:  Cumulative CPU: 0.13 sec   HDFS Read: 2183537586 HDFS Write: 1069029134 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 15 seconds 350 msec
+INFO  : Completed executing command(queryId=root_20261211144921_adf4cdde-6e43-4b2a-899f-e8c7f606f0a7); Time taken: 14.686 seconds
+2,314 rows affected (15.211 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144936_d7bf1c28-90ae-4cc8-8597-5d2dd1769f28): SHOW TABLES
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:tab_name, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144936_d7bf1c28-90ae-4cc8-8597-5d2dd1769f28); Time taken: 0.005 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144936_d7bf1c28-90ae-4cc8-8597-5d2dd1769f28): SHOW TABLES
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144936_d7bf1c28-90ae-4cc8-8597-5d2dd1769f28); Time taken: 0.053 seconds
++------------+
+|  tab_name  |
++------------+
+| raw_trips  |
+| stations   |
+| trips      |
++------------+
+3 rows selected (0.098 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144937_b70abbd3-ddaf-4bd1-a593-aafcffe70359): SHOW PARTITIONS trips
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:partition, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144937_b70abbd3-ddaf-4bd1-a593-aafcffe70359); Time taken: 0.018 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144937_b70abbd3-ddaf-4bd1-a593-aafcffe70359): SHOW PARTITIONS trips
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144937_b70abbd3-ddaf-4bd1-a593-aafcffe70359); Time taken: 0.01 seconds
++----------------+
+|   partition    |
++----------------+
+| month=2023-12  |
+| month=2024-01  |
+| month=2024-02  |
+| month=2024-03  |
++----------------+
+4 rows selected (0.04 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144937_081b7571-91fc-42aa-b1ea-057d564bd7c5): DESCRIBE FORMATTED raw_trips
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:col_name, type:string, comment:from deserializer), FieldSchema(name:data_type, type:string, comment:from deserializer), FieldSchema(name:comment, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144937_081b7571-91fc-42aa-b1ea-057d564bd7c5); Time taken: 0.011 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144937_081b7571-91fc-42aa-b1ea-057d564bd7c5): DESCRIBE FORMATTED raw_trips
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144937_081b7571-91fc-42aa-b1ea-057d564bd7c5); Time taken: 0.02 seconds
++-------------------------------+----------------------------------------------------+-----------------------+
+|           col_name            |                     data_type                      |        comment        |
++-------------------------------+----------------------------------------------------+-----------------------+
+| ride_id                       | string                                             |                       |
+| started_at                    | string                                             |                       |
+| ended_at                      | string                                             |                       |
+| start_id                      | string                                             |                       |
+| start_name                    | string                                             |                       |
+| end_id                        | string                                             |                       |
+| end_name                      | string                                             |                       |
+| rider                         | string                                             |                       |
+| start_ms                      | bigint                                             |                       |
+| end_ms                        | bigint                                             |                       |
+| source_month                  | string                                             |                       |
+|                               | NULL                                               | NULL                  |
+| # Detailed Table Information  | NULL                                               | NULL                  |
+| Database:                     | n6_bike                                            | NULL                  |
+| OwnerType:                    | USER                                               | NULL                  |
+| Owner:                        | root                                               | NULL                  |
+| CreateTime:                   | Fri Dec 11 14:48:26 IST 2026                       | NULL                  |
+| LastAccessTime:               | UNKNOWN                                            | NULL                  |
+| Retention:                    | 0                                                  | NULL                  |
+| Location:                     | hdfs://localhost:9000/user/root/n6_bike/raw        | NULL                  |
+| Table Type:                   | EXTERNAL_TABLE                                     | NULL                  |
+| Table Parameters:             | NULL                                               | NULL                  |
+|                               | EXTERNAL                                           | TRUE                  |
+|                               | bucketing_version                                  | 2                     |
+|                               | numFiles                                           | 3                     |
+|                               | totalSize                                          | 1052453501            |
+|                               | transient_lastDdlTime                              | 1796980706            |
+|                               | NULL                                               | NULL                  |
+| # Storage Information         | NULL                                               | NULL                  |
+| SerDe Library:                | org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe | NULL                  |
+| InputFormat:                  | org.apache.hadoop.mapred.TextInputFormat           | NULL                  |
+| OutputFormat:                 | org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat | NULL                  |
+| Compressed:                   | No                                                 | NULL                  |
+| Num Buckets:                  | -1                                                 | NULL                  |
+| Bucket Columns:               | []                                                 | NULL                  |
+| Sort Columns:                 | []                                                 | NULL                  |
+| Storage Desc Params:          | NULL                                               | NULL                  |
+|                               | field.delim                                        | \t                    |
+|                               | serialization.format                               | \t                    |
++-------------------------------+----------------------------------------------------+-----------------------+
+39 rows selected (0.048 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144937_aa3f1641-b3cf-47c2-a0ae-ed0c1c1fa2e9): DESCRIBE FORMATTED trips
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:col_name, type:string, comment:from deserializer), FieldSchema(name:data_type, type:string, comment:from deserializer), FieldSchema(name:comment, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144937_aa3f1641-b3cf-47c2-a0ae-ed0c1c1fa2e9); Time taken: 0.01 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144937_aa3f1641-b3cf-47c2-a0ae-ed0c1c1fa2e9): DESCRIBE FORMATTED trips
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144937_aa3f1641-b3cf-47c2-a0ae-ed0c1c1fa2e9); Time taken: 0.025 seconds
++-------------------------------+----------------------------------------------------+-----------------------------+
+|           col_name            |                     data_type                      |           comment           |
++-------------------------------+----------------------------------------------------+-----------------------------+
+| ride_id                       | string                                             |                             |
+| started_at                    | string                                             |                             |
+| ended_at                      | string                                             |                             |
+| start_id                      | string                                             |                             |
+| start_name                    | string                                             |                             |
+| end_id                        | string                                             |                             |
+| end_name                      | string                                             |                             |
+| rider                         | string                                             |                             |
+| duration                      | double                                             |                             |
+|                               | NULL                                               | NULL                        |
+| # Partition Information       | NULL                                               | NULL                        |
+| # col_name                    | data_type                                          | comment                     |
+| month                         | string                                             |                             |
+|                               | NULL                                               | NULL                        |
+| # Detailed Table Information  | NULL                                               | NULL                        |
+| Database:                     | n6_bike                                            | NULL                        |
+| OwnerType:                    | USER                                               | NULL                        |
+| Owner:                        | root                                               | NULL                        |
+| CreateTime:                   | Fri Dec 11 14:48:26 IST 2026                       | NULL                        |
+| LastAccessTime:               | UNKNOWN                                            | NULL                        |
+| Retention:                    | 0                                                  | NULL                        |
+| Location:                     | hdfs://localhost:9000/user/hive/warehouse/n6_bike.db/trips | NULL                        |
+| Table Type:                   | EXTERNAL_TABLE                                     | NULL                        |
+| Table Parameters:             | NULL                                               | NULL                        |
+|                               | COLUMN_STATS_ACCURATE                              | {\"BASIC_STATS\":\"true\"}  |
+|                               | EXTERNAL                                           | TRUE                        |
+|                               | TRANSLATED_TO_EXTERNAL                             | TRUE                        |
+|                               | bucketing_version                                  | 2                           |
+|                               | external.table.purge                               | TRUE                        |
+|                               | numFiles                                           | 4                           |
+|                               | numPartitions                                      | 4                           |
+|                               | numRows                                            | 6670759                     |
+|                               | rawDataSize                                        | 533579351                   |
+|                               | totalSize                                          | 534459897                   |
+|                               | transient_lastDdlTime                              | 1796980706                  |
+|                               | NULL                                               | NULL                        |
+| # Storage Information         | NULL                                               | NULL                        |
+| SerDe Library:                | org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe | NULL                        |
+| InputFormat:                  | org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat | NULL                        |
+| OutputFormat:                 | org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat | NULL                        |
+| Compressed:                   | No                                                 | NULL                        |
+| Num Buckets:                  | -1                                                 | NULL                        |
+| Bucket Columns:               | []                                                 | NULL                        |
+| Sort Columns:                 | []                                                 | NULL                        |
+| Storage Desc Params:          | NULL                                               | NULL                        |
+|                               | serialization.format                               | 1                           |
++-------------------------------+----------------------------------------------------+-----------------------------+
+46 rows selected (0.049 seconds)
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144937_3baaa983-2672-4456-91bc-e77951a433ea): DESCRIBE FORMATTED stations
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:col_name, type:string, comment:from deserializer), FieldSchema(name:data_type, type:string, comment:from deserializer), FieldSchema(name:comment, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144937_3baaa983-2672-4456-91bc-e77951a433ea); Time taken: 0.01 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144937_3baaa983-2672-4456-91bc-e77951a433ea): DESCRIBE FORMATTED stations
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144937_3baaa983-2672-4456-91bc-e77951a433ea); Time taken: 0.012 seconds
++-------------------------------+----------------------------------------------------+----------------------------------------------------+
+|           col_name            |                     data_type                      |                      comment                       |
++-------------------------------+----------------------------------------------------+----------------------------------------------------+
+| station_id                    | string                                             |                                                    |
+| station_name                  | string                                             |                                                    |
+|                               | NULL                                               | NULL                                               |
+| # Detailed Table Information  | NULL                                               | NULL                                               |
+| Database:                     | n6_bike                                            | NULL                                               |
+| OwnerType:                    | USER                                               | NULL                                               |
+| Owner:                        | root                                               | NULL                                               |
+| CreateTime:                   | Fri Dec 11 14:49:21 IST 2026                       | NULL                                               |
+| LastAccessTime:               | UNKNOWN                                            | NULL                                               |
+| Retention:                    | 0                                                  | NULL                                               |
+| Location:                     | hdfs://localhost:9000/user/hive/warehouse/n6_bike.db/stations | NULL                                               |
+| Table Type:                   | EXTERNAL_TABLE                                     | NULL                                               |
+| Table Parameters:             | NULL                                               | NULL                                               |
+|                               | COLUMN_STATS_ACCURATE                              | {\"BASIC_STATS\":\"true\",\"COLUMN_STATS\":{\"station_id\":\"true\",\"station_name\":\"true\"}} |
+|                               | EXTERNAL                                           | TRUE                                               |
+|                               | TRANSLATED_TO_EXTERNAL                             | TRUE                                               |
+|                               | bucketing_version                                  | 2                                                  |
+|                               | external.table.purge                               | TRUE                                               |
+|                               | numFiles                                           | 3                                                  |
+|                               | numRows                                            | 2314                                               |
+|                               | rawDataSize                                        | 448916                                             |
+|                               | totalSize                                          | 27617                                              |
+|                               | transient_lastDdlTime                              | 1796980776                                         |
+|                               | NULL                                               | NULL                                               |
+| # Storage Information         | NULL                                               | NULL                                               |
+| SerDe Library:                | org.apache.hadoop.hive.ql.io.orc.OrcSerde          | NULL                                               |
+| InputFormat:                  | org.apache.hadoop.hive.ql.io.orc.OrcInputFormat    | NULL                                               |
+| OutputFormat:                 | org.apache.hadoop.hive.ql.io.orc.OrcOutputFormat   | NULL                                               |
+| Compressed:                   | No                                                 | NULL                                               |
+| Num Buckets:                  | -1                                                 | NULL                                               |
+| Bucket Columns:               | []                                                 | NULL                                               |
+| Sort Columns:                 | []                                                 | NULL                                               |
+| Storage Desc Params:          | NULL                                               | NULL                                               |
+|                               | serialization.format                               | 1                                                  |
++-------------------------------+----------------------------------------------------+----------------------------------------------------+
+34 rows selected (0.035 seconds)
+0: jdbc:hive2://localhost:10000> Closing: 0: jdbc:hive2://localhost:10000

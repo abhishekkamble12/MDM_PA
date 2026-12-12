@@ -1,0 +1,6 @@
+N6_Bike_Sharing/data/
+N6_Bike_Sharing/pig_*.log
+N6_Bike_Sharing/derby.log
+N6_Bike_Sharing/metastore_db/
+**/__pycache__/
+*.pyc

@@ -1,0 +1,454 @@
+Picked up JAVA_TOOL_OPTIONS: --enable-preview
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Picked up JAVA_TOOL_OPTIONS: --enable-preview
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/opt/hive/lib/log4j-slf4j-impl-2.24.3.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/opt/hadoop/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Connecting to jdbc:hive2://localhost:10000
+Connected to: Apache Hive (version 4.2.1)
+Driver: Hive JDBC (version 4.2.1)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+Beeline version 4.2.1 by Apache Hive
+0: jdbc:hive2://localhost:10000> INFO  : Compiling command(queryId=root_20261211144939_653815ab-86c5-4327-b0b5-6ade86ba17de): USE n6_bike
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144939_653815ab-86c5-4327-b0b5-6ade86ba17de); Time taken: 0.008 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144939_653815ab-86c5-4327-b0b5-6ade86ba17de): USE n6_bike
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=root_20261211144939_653815ab-86c5-4327-b0b5-6ade86ba17de); Time taken: 0.004 seconds
+No rows affected (0.045 seconds)
+0: jdbc:hive2://localhost:10000> 0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211144939_245f4275-8c66-40fa-9929-97158673ee7f): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/top_stations' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT t.start_id,s.station_name,COUNT(*) AS trips FROM trips t JOIN stations s ON t.start_id=s.station_id GROUP BY t.start_id,s.station_name ORDER BY trips DESC,t.start_id LIMIT 20
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:t.start_id, type:string, comment:null), FieldSchema(name:s.station_name, type:string, comment:null), FieldSchema(name:trips, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144939_245f4275-8c66-40fa-9929-97158673ee7f); Time taken: 0.318 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144939_245f4275-8c66-40fa-9929-97158673ee7f): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/top_stations' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT t.start_id,s.station_name,COUNT(*) AS trips FROM trips t JOIN stations s ON t.start_id=s.station_id GROUP BY t.start_id,s.station_name ORDER BY trips DESC,t.start_id LIMIT 20
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211144939_245f4275-8c66-40fa-9929-97158673ee7f
+INFO  : Total jobs = 3
+INFO  : Launching Job 1 out of 3
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:3
+INFO  : Submitting tokens for job: job_local1715503921_0005
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:49:41,308 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:49:46,312 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 7.32 sec
+INFO  : 2026-12-11 14:49:50,317 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 7.32 sec
+INFO  : 2026-12-11 14:49:51,319 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 13.45 sec
+INFO  : 2026-12-11 14:49:53,321 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 15.95 sec
+INFO  : 2026-12-11 14:49:54,323 Stage-1 map = 100%,  reduce = 67%, Cumulative CPU 18.36 sec
+INFO  : 2026-12-11 14:49:56,325 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 20.61 sec
+INFO  : MapReduce Total cumulative CPU time: 20 seconds 610 msec
+INFO  : Ended Job = job_local1715503921_0005
+INFO  : Launching Job 2 out of 3
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1524089662_0006
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:49:57,558 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.19 sec
+INFO  : MapReduce Total cumulative CPU time: 190 msec
+INFO  : Ended Job = job_local1524089662_0006
+INFO  : Launching Job 3 out of 3
+INFO  : Starting task [Stage-3:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local765616116_0007
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:49:58,810 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 0.11 sec
+INFO  : MapReduce Total cumulative CPU time: 110 msec
+INFO  : Ended Job = job_local765616116_0007
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/top_stations from hdfs://localhost:9000/user/root/n6_bike/output/top_stations/.hive-staging_hive_2026-12-11_14-49-39_700_7746846511747530881-4/-ext-10000
+INFO  : Time taken to move files:	 4 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 20.61 sec   HDFS Read: 6607137402 HDFS Write: 3207092070 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.19 sec   HDFS Read: 2203996576 HDFS Write: 1069030690 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-3:  Cumulative CPU: 0.11 sec   HDFS Read: 2203996576 HDFS Write: 1069031327 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 20 seconds 910 msec
+INFO  : Completed executing command(queryId=root_20261211144939_245f4275-8c66-40fa-9929-97158673ee7f); Time taken: 18.815 seconds
+No rows affected (19.14 seconds)
+0: jdbc:hive2://localhost:10000> 0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211144958_40450b80-32ee-4c38-a5a6-7fe5063f92a7): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/hourly' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT CASE WHEN dayofweek(TO_DATE(started_at)) IN (1,7) THEN 'weekend' ELSE 'weekday' END AS day_type, HOUR(CAST(started_at AS TIMESTAMP)) AS hr, SUM(CASE WHEN rider='member' THEN 1 ELSE 0 END) AS members, SUM(CASE WHEN rider='casual' THEN 1 ELSE 0 END) AS casual FROM trips GROUP BY CASE WHEN dayofweek(TO_DATE(started_at)) IN (1,7) THEN 'weekend' ELSE 'weekday' END,HOUR(CAST(started_at AS TIMESTAMP)) ORDER BY day_type,hr
+INFO  : No Stats for n6_bike@trips, Columns: started_at, rider
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:day_type, type:string, comment:null), FieldSchema(name:hr, type:int, comment:null), FieldSchema(name:members, type:bigint, comment:null), FieldSchema(name:casual, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211144958_40450b80-32ee-4c38-a5a6-7fe5063f92a7); Time taken: 0.157 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211144958_40450b80-32ee-4c38-a5a6-7fe5063f92a7): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/hourly' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT CASE WHEN dayofweek(TO_DATE(started_at)) IN (1,7) THEN 'weekend' ELSE 'weekday' END AS day_type, HOUR(CAST(started_at AS TIMESTAMP)) AS hr, SUM(CASE WHEN rider='member' THEN 1 ELSE 0 END) AS members, SUM(CASE WHEN rider='casual' THEN 1 ELSE 0 END) AS casual FROM trips GROUP BY CASE WHEN dayofweek(TO_DATE(started_at)) IN (1,7) THEN 'weekend' ELSE 'weekday' END,HOUR(CAST(started_at AS TIMESTAMP)) ORDER BY day_type,hr
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211144958_40450b80-32ee-4c38-a5a6-7fe5063f92a7
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:2
+INFO  : Submitting tokens for job: job_local1196969008_0008
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:00,381 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:50:07,385 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 10.1 sec
+INFO  : 2026-12-11 14:50:13,392 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 17.83 sec
+INFO  : MapReduce Total cumulative CPU time: 17 seconds 830 msec
+INFO  : Ended Job = job_local1196969008_0008
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local294679934_0009
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:14,641 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.05 sec
+INFO  : MapReduce Total cumulative CPU time: 50 msec
+INFO  : Ended Job = job_local294679934_0009
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/hourly from hdfs://localhost:9000/user/root/n6_bike/output/hourly/.hive-staging_hive_2026-12-11_14-49-58_975_5318320928595776569-4/-ext-10000
+INFO  : Time taken to move files:	 9 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 17.83 sec   HDFS Read: 6209876482 HDFS Write: 2672579910 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.05 sec   HDFS Read: 2512742968 HDFS Write: 1069033046 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 17 seconds 880 msec
+INFO  : Completed executing command(queryId=root_20261211144958_40450b80-32ee-4c38-a5a6-7fe5063f92a7); Time taken: 15.534 seconds
+No rows affected (15.699 seconds)
+0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211145014_f9cbfbe8-54bf-4c43-b370-2567fdf81966): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/rider_summary' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT rider,COUNT(*) AS trips,AVG(duration) AS avg_minutes FROM trips GROUP BY rider
+INFO  : No Stats for n6_bike@trips, Columns: duration, rider
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:rider, type:string, comment:null), FieldSchema(name:trips, type:bigint, comment:null), FieldSchema(name:avg_minutes, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211145014_f9cbfbe8-54bf-4c43-b370-2567fdf81966); Time taken: 0.11 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211145014_f9cbfbe8-54bf-4c43-b370-2567fdf81966): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/rider_summary' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT rider,COUNT(*) AS trips,AVG(duration) AS avg_minutes FROM trips GROUP BY rider
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211145014_f9cbfbe8-54bf-4c43-b370-2567fdf81966
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:2
+INFO  : Submitting tokens for job: job_local1025989516_0010
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:16,072 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 1.27 sec
+INFO  : 2026-12-11 14:50:17,074 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 1.39 sec
+INFO  : MapReduce Total cumulative CPU time: 1 seconds 390 msec
+INFO  : Ended Job = job_local1025989516_0010
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/rider_summary from hdfs://localhost:9000/user/root/n6_bike/output/rider_summary/.hive-staging_hive_2026-12-11_14-50-14_712_1611414968233833476-4/-ext-10000
+INFO  : Time taken to move files:	 14 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 1.39 sec   HDFS Read: 6528082664 HDFS Write: 2672585455 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 1 seconds 390 msec
+INFO  : Completed executing command(queryId=root_20261211145014_f9cbfbe8-54bf-4c43-b370-2567fdf81966); Time taken: 2.279 seconds
+No rows affected (2.395 seconds)
+0: jdbc:hive2://localhost:10000> 0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211145017_04d432e8-4fa4-4eb0-b086-16c8e38b72ce): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/durations' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT bucket,COUNT(*) FROM (SELECT CASE WHEN duration<5 THEN '01-05' WHEN duration<10 THEN '05-10' WHEN duration<20 THEN '10-20' WHEN duration<30 THEN '20-30' WHEN duration<60 THEN '30-60' ELSE '60-1440' END AS bucket FROM trips) d GROUP BY bucket ORDER BY bucket
+INFO  : No Stats for n6_bike@trips, Columns: duration
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:bucket, type:string, comment:null), FieldSchema(name:_c1, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211145017_04d432e8-4fa4-4eb0-b086-16c8e38b72ce); Time taken: 0.113 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211145017_04d432e8-4fa4-4eb0-b086-16c8e38b72ce): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/durations' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT bucket,COUNT(*) FROM (SELECT CASE WHEN duration<5 THEN '01-05' WHEN duration<10 THEN '05-10' WHEN duration<20 THEN '10-20' WHEN duration<30 THEN '20-30' WHEN duration<60 THEN '30-60' ELSE '60-1440' END AS bucket FROM trips) d GROUP BY bucket ORDER BY bucket
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211145017_04d432e8-4fa4-4eb0-b086-16c8e38b72ce
+INFO  : Total jobs = 2
+INFO  : Launching Job 1 out of 2
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:2
+INFO  : Submitting tokens for job: job_local64413294_0011
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:18,545 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 1.27 sec
+INFO  : 2026-12-11 14:50:19,546 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 1.3 sec
+INFO  : MapReduce Total cumulative CPU time: 1 seconds 300 msec
+INFO  : Ended Job = job_local64413294_0011
+INFO  : Launching Job 2 out of 2
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local471228612_0012
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:20,805 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.16 sec
+INFO  : MapReduce Total cumulative CPU time: 160 msec
+INFO  : Ended Job = job_local471228612_0012
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/durations from hdfs://localhost:9000/user/root/n6_bike/output/durations/.hive-staging_hive_2026-12-11_14-50-17_191_8337910290853534107-4/-ext-10000
+INFO  : Time taken to move files:	 5 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 1.3 sec   HDFS Read: 6795509530 HDFS Write: 2672585655 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.16 sec   HDFS Read: 2728160746 HDFS Write: 1069034344 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 1 seconds 460 msec
+INFO  : Completed executing command(queryId=root_20261211145017_04d432e8-4fa4-4eb0-b086-16c8e38b72ce); Time taken: 3.523 seconds
+No rows affected (3.644 seconds)
+0: jdbc:hive2://localhost:10000> 0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211145020_fb986ab5-6d10-433e-a123-b2462a74ca8e): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/flows' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT f.station_id,s.station_name,SUM(f.starts) AS starts,SUM(f.ends) AS ends,SUM(f.starts)-SUM(f.ends) AS net_loss FROM (SELECT start_id AS station_id,1 AS starts,0 AS ends FROM trips WHERE start_id IS NOT NULL AND start_id!='' UNION ALL SELECT end_id,0,1 FROM trips WHERE end_id IS NOT NULL AND end_id!='') f JOIN stations s ON f.station_id=s.station_id GROUP BY f.station_id,s.station_name ORDER BY net_loss DESC,f.station_id
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:f.station_id, type:string, comment:null), FieldSchema(name:s.station_name, type:string, comment:null), FieldSchema(name:starts, type:bigint, comment:null), FieldSchema(name:ends, type:bigint, comment:null), FieldSchema(name:net_loss, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211145020_fb986ab5-6d10-433e-a123-b2462a74ca8e); Time taken: 0.252 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211145020_fb986ab5-6d10-433e-a123-b2462a74ca8e): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/flows' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT f.station_id,s.station_name,SUM(f.starts) AS starts,SUM(f.ends) AS ends,SUM(f.starts)-SUM(f.ends) AS net_loss FROM (SELECT start_id AS station_id,1 AS starts,0 AS ends FROM trips WHERE start_id IS NOT NULL AND start_id!='' UNION ALL SELECT end_id,0,1 FROM trips WHERE end_id IS NOT NULL AND end_id!='') f JOIN stations s ON f.station_id=s.station_id GROUP BY f.station_id,s.station_name ORDER BY net_loss DESC,f.station_id
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211145020_fb986ab5-6d10-433e-a123-b2462a74ca8e
+INFO  : Total jobs = 3
+INFO  : Launching Job 1 out of 3
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:3
+INFO  : Submitting tokens for job: job_local1519733209_0013
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:22,478 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:50:33,491 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 14.35 sec
+INFO  : 2026-12-11 14:50:40,499 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 14.35 sec
+INFO  : 2026-12-11 14:50:43,503 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 26.69 sec
+INFO  : 2026-12-11 14:50:48,509 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 31.66 sec
+INFO  : 2026-12-11 14:50:52,514 Stage-1 map = 100%,  reduce = 67%, Cumulative CPU 37.0 sec
+INFO  : 2026-12-11 14:50:56,520 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 41.53 sec
+INFO  : MapReduce Total cumulative CPU time: 41 seconds 530 msec
+INFO  : Ended Job = job_local1519733209_0013
+INFO  : Launching Job 2 out of 3
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local511605315_0014
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:57,747 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.14 sec
+INFO  : MapReduce Total cumulative CPU time: 140 msec
+INFO  : Ended Job = job_local511605315_0014
+INFO  : Launching Job 3 out of 3
+INFO  : Starting task [Stage-3:MAPRED] in serial mode
+INFO  : Number of reduce tasks determined at compile time: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1768924452_0015
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:50:58,994 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 0.13 sec
+INFO  : MapReduce Total cumulative CPU time: 130 msec
+INFO  : Ended Job = job_local1768924452_0015
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/flows from hdfs://localhost:9000/user/root/n6_bike/output/flows/.hive-staging_hive_2026-12-11_14-50-20_949_5029486129081235710-4/-ext-10000
+INFO  : Time taken to move files:	 4 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 41.53 sec   HDFS Read: 8292888123 HDFS Write: 3207103278 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.14 sec   HDFS Read: 2767308556 HDFS Write: 1069034426 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-3:  Cumulative CPU: 0.13 sec   HDFS Read: 2767308556 HDFS Write: 1069132346 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 41 seconds 800 msec
+INFO  : Completed executing command(queryId=root_20261211145020_fb986ab5-6d10-433e-a123-b2462a74ca8e); Time taken: 37.81 seconds
+No rows affected (38.069 seconds)
+0: jdbc:hive2://localhost:10000> 0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211145059_b658080b-bc74-4f9e-865d-376fed6d251a): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/weekly' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT week_start,station_id,station_name,trips,RANK() OVER (PARTITION BY week_start ORDER BY trips DESC) AS station_rank FROM (SELECT DATE_SUB(NEXT_DAY(TO_DATE(t.started_at),'MON'),7) AS week_start,t.start_id AS station_id,s.station_name,COUNT(*) AS trips FROM trips t JOIN stations s ON t.start_id=s.station_id GROUP BY DATE_SUB(NEXT_DAY(TO_DATE(t.started_at),'MON'),7),t.start_id,s.station_name) w
+INFO  : No Stats for n6_bike@trips, Columns: start_id, started_at
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:week_start, type:date, comment:null), FieldSchema(name:station_id, type:string, comment:null), FieldSchema(name:station_name, type:string, comment:null), FieldSchema(name:trips, type:bigint, comment:null), FieldSchema(name:station_rank, type:int, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211145059_b658080b-bc74-4f9e-865d-376fed6d251a); Time taken: 0.263 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211145059_b658080b-bc74-4f9e-865d-376fed6d251a): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/weekly' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT week_start,station_id,station_name,trips,RANK() OVER (PARTITION BY week_start ORDER BY trips DESC) AS station_rank FROM (SELECT DATE_SUB(NEXT_DAY(TO_DATE(t.started_at),'MON'),7) AS week_start,t.start_id AS station_id,s.station_name,COUNT(*) AS trips FROM trips t JOIN stations s ON t.start_id=s.station_id GROUP BY DATE_SUB(NEXT_DAY(TO_DATE(t.started_at),'MON'),7),t.start_id,s.station_name) w
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211145059_b658080b-bc74-4f9e-865d-376fed6d251a
+INFO  : Total jobs = 3
+INFO  : Launching Job 1 out of 3
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 3
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:3
+INFO  : Submitting tokens for job: job_local1690810197_0016
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:51:00,677 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:51:11,685 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 16.33 sec
+INFO  : 2026-12-11 14:51:21,697 Stage-1 map = 33%,  reduce = 0%, Cumulative CPU 16.33 sec
+INFO  : 2026-12-11 14:51:22,699 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 31.06 sec
+INFO  : 2026-12-11 14:51:24,701 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 33.63 sec
+INFO  : 2026-12-11 14:51:25,703 Stage-1 map = 100%,  reduce = 33%, Cumulative CPU 33.63 sec
+INFO  : 2026-12-11 14:51:27,706 Stage-1 map = 100%,  reduce = 67%, Cumulative CPU 36.11 sec
+INFO  : 2026-12-11 14:51:29,708 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 38.39 sec
+INFO  : MapReduce Total cumulative CPU time: 38 seconds 390 msec
+INFO  : Ended Job = job_local1690810197_0016
+INFO  : Launching Job 2 out of 3
+INFO  : Starting task [Stage-2:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local421906101_0017
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:51:30,947 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 0.62 sec
+INFO  : MapReduce Total cumulative CPU time: 620 msec
+INFO  : Ended Job = job_local421906101_0017
+INFO  : Launching Job 3 out of 3
+INFO  : Starting task [Stage-3:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 1
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:1
+INFO  : Submitting tokens for job: job_local1642842721_0018
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:51:32,204 Stage-3 map = 100%,  reduce = 100%, Cumulative CPU 0.41 sec
+INFO  : MapReduce Total cumulative CPU time: 410 msec
+INFO  : Ended Job = job_local1642842721_0018
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/weekly from hdfs://localhost:9000/user/root/n6_bike/output/weekly/.hive-staging_hive_2026-12-11_14-50-59_137_6259377953955347619-4/-ext-10000
+INFO  : Time taken to move files:	 5 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 38.39 sec   HDFS Read: 9207580606 HDFS Write: 3207690798 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-2:  Cumulative CPU: 0.62 sec   HDFS Read: 3094655348 HDFS Write: 1069230266 HDFS EC Read: 0 SUCCESS
+INFO  : Stage-Stage-3:  Cumulative CPU: 0.41 sec   HDFS Read: 3094655348 HDFS Write: 1070641841 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 39 seconds 420 msec
+INFO  : Completed executing command(queryId=root_20261211145059_b658080b-bc74-4f9e-865d-376fed6d251a); Time taken: 32.815 seconds
+No rows affected (33.088 seconds)
+0: jdbc:hive2://localhost:10000> . . . . . . . . . . . . . . . .> INFO  : Compiling command(queryId=root_20261211145132_a26c2109-37cc-4c2c-9e3b-1a1ec8ac6d7e): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/quality' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT source_month,COUNT(*) AS raw_rows,SUM(CASE WHEN end_ms-start_ms BETWEEN 60000 AND 86400000 THEN 1 ELSE 0 END) AS valid_rows,SUM(CASE WHEN start_id IS NULL OR start_id='' THEN 1 ELSE 0 END) AS missing_start,SUM(CASE WHEN end_id IS NULL OR end_id='' THEN 1 ELSE 0 END) AS missing_end FROM raw_trips GROUP BY source_month
+INFO  : No Stats for n6_bike@raw_trips, Columns: start_id, source_month, end_id, end_ms, start_ms
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:source_month, type:string, comment:null), FieldSchema(name:raw_rows, type:bigint, comment:null), FieldSchema(name:valid_rows, type:bigint, comment:null), FieldSchema(name:missing_start, type:bigint, comment:null), FieldSchema(name:missing_end, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=root_20261211145132_a26c2109-37cc-4c2c-9e3b-1a1ec8ac6d7e); Time taken: 0.114 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=root_20261211145132_a26c2109-37cc-4c2c-9e3b-1a1ec8ac6d7e): INSERT OVERWRITE DIRECTORY '/user/root/n6_bike/output/quality' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
+SELECT source_month,COUNT(*) AS raw_rows,SUM(CASE WHEN end_ms-start_ms BETWEEN 60000 AND 86400000 THEN 1 ELSE 0 END) AS valid_rows,SUM(CASE WHEN start_id IS NULL OR start_id='' THEN 1 ELSE 0 END) AS missing_start,SUM(CASE WHEN end_id IS NULL OR end_id='' THEN 1 ELSE 0 END) AS missing_end FROM raw_trips GROUP BY source_month
+WARN  : Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. tez) or using Hive 1.X releases.
+INFO  : Query ID = root_20261211145132_a26c2109-37cc-4c2c-9e3b-1a1ec8ac6d7e
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Number of reduce tasks not specified. Estimated from input data size: 5
+INFO  : In order to change the average load for a reducer (in bytes):
+INFO  :   set hive.exec.reducers.bytes.per.reducer=<number>
+INFO  : In order to limit the maximum number of reducers:
+INFO  :   set hive.exec.reducers.max=<number>
+INFO  : In order to set a constant number of reducers:
+INFO  :   set mapreduce.job.reduces=<number>
+INFO  : number of splits:4
+INFO  : Submitting tokens for job: job_local279668163_0019
+INFO  : Executing with tokens: []
+INFO  : The url to track the job: http://localhost:8080/
+INFO  : Job running in-process (local Hadoop)
+INFO  : 2026-12-11 14:51:33,665 Stage-1 map = 0%,  reduce = 0%
+INFO  : 2026-12-11 14:51:34,667 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 1.48 sec
+INFO  : 2026-12-11 14:51:38,672 Stage-1 map = 100%,  reduce = 80%, Cumulative CPU 5.4 sec
+INFO  : 2026-12-11 14:51:39,674 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 5.45 sec
+INFO  : MapReduce Total cumulative CPU time: 5 seconds 450 msec
+INFO  : Ended Job = job_local279668163_0019
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Moving data to directory /user/root/n6_bike/output/quality from hdfs://localhost:9000/user/root/n6_bike/output/quality/.hive-staging_hive_2026-12-11_14-51-32_315_470633565450356834-4/-ext-10000
+INFO  : Time taken to move files:	 13 ms
+INFO  : MapReduce Jobs Launched: 
+INFO  : Stage-Stage-1:  Cumulative CPU: 5.45 sec   HDFS Read: 21845495616 HDFS Write: 4824240817 HDFS EC Read: 0 SUCCESS
+INFO  : Total MapReduce CPU Time Spent: 5 seconds 450 msec
+INFO  : Completed executing command(queryId=root_20261211145132_a26c2109-37cc-4c2c-9e3b-1a1ec8ac6d7e); Time taken: 7.274 seconds
+No rows affected (7.395 seconds)
+0: jdbc:hive2://localhost:10000> Closing: 0: jdbc:hive2://localhost:10000

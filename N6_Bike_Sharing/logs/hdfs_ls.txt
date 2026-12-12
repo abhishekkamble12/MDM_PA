@@ -1,0 +1,10 @@
+drwxr-xr-x   - root supergroup          0 2026-12-11 00:52 /user/root/n6_bike/output
+drwxr-xr-x   - root supergroup          0 2026-12-11 00:53 /user/root/n6_bike/raw
+-rw-r--r--   1 root supergroup  297553696 2026-12-11 00:52 /user/root/n6_bike/raw/202401.tsv
+-rw-r--r--   1 root supergroup  334420308 2026-12-11 00:53 /user/root/n6_bike/raw/202402.tsv
+-rw-r--r--   1 root supergroup  420479497 2026-12-11 00:53 /user/root/n6_bike/raw/202403.tsv
+drwxr-xr-x   - root supergroup          0 2026-12-11 00:53 /user/root/n6_bike/sample
+-rw-r--r--   1 root supergroup    2962296 2026-12-11 00:53 /user/root/n6_bike/sample/202401.tsv
+-rw-r--r--   1 root supergroup    3330957 2026-12-11 00:53 /user/root/n6_bike/sample/202402.tsv
+-rw-r--r--   1 root supergroup    4234227 2026-12-11 00:53 /user/root/n6_bike/sample/202403.tsv
+drwxr-xr-x   - root supergroup          0 2026-12-11 00:52 /user/root/n6_bike/warehouse

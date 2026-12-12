@@ -1,0 +1,4 @@
+Replication 2 set: /user/root/n6_bike/raw/202401.tsv
+202401.tsv 2
+Replication 1 set: /user/root/n6_bike/raw/202401.tsv
+202401.tsv 1

@@ -1,0 +1,88 @@
+FSCK started by root (auth:SIMPLE) from /127.0.0.1 for path /user/root/n6_bike/raw at Fri Dec 11 00:53:46 IST 2026
+
+/user/root/n6_bike/raw <dir>
+/user/root/n6_bike/raw/202401.tsv 297553696 bytes, replicated: replication=2, 9 block(s):  Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741825_1001. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741826_1002. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741827_1003. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741828_1004. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741829_1005. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741830_1006. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741831_1007. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741832_1008. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1423498699-127.0.1.1-1796917102194:blk_1073741833_1009. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-1423498699-127.0.1.1-1796917102194:blk_1073741825_1001 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+1. BP-1423498699-127.0.1.1-1796917102194:blk_1073741826_1002 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+2. BP-1423498699-127.0.1.1-1796917102194:blk_1073741827_1003 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+3. BP-1423498699-127.0.1.1-1796917102194:blk_1073741828_1004 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+4. BP-1423498699-127.0.1.1-1796917102194:blk_1073741829_1005 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+5. BP-1423498699-127.0.1.1-1796917102194:blk_1073741830_1006 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+6. BP-1423498699-127.0.1.1-1796917102194:blk_1073741831_1007 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+7. BP-1423498699-127.0.1.1-1796917102194:blk_1073741832_1008 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+8. BP-1423498699-127.0.1.1-1796917102194:blk_1073741833_1009 len=29118240 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+
+/user/root/n6_bike/raw/202402.tsv 334420308 bytes, replicated: replication=1, 10 block(s):  OK
+0. BP-1423498699-127.0.1.1-1796917102194:blk_1073741834_1010 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+1. BP-1423498699-127.0.1.1-1796917102194:blk_1073741835_1011 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+2. BP-1423498699-127.0.1.1-1796917102194:blk_1073741836_1012 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+3. BP-1423498699-127.0.1.1-1796917102194:blk_1073741837_1013 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+4. BP-1423498699-127.0.1.1-1796917102194:blk_1073741838_1014 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+5. BP-1423498699-127.0.1.1-1796917102194:blk_1073741839_1015 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+6. BP-1423498699-127.0.1.1-1796917102194:blk_1073741840_1016 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+7. BP-1423498699-127.0.1.1-1796917102194:blk_1073741841_1017 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+8. BP-1423498699-127.0.1.1-1796917102194:blk_1073741842_1018 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+9. BP-1423498699-127.0.1.1-1796917102194:blk_1073741843_1019 len=32430420 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+
+/user/root/n6_bike/raw/202403.tsv 420479497 bytes, replicated: replication=1, 13 block(s):  OK
+0. BP-1423498699-127.0.1.1-1796917102194:blk_1073741844_1020 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+1. BP-1423498699-127.0.1.1-1796917102194:blk_1073741845_1021 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+2. BP-1423498699-127.0.1.1-1796917102194:blk_1073741846_1022 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+3. BP-1423498699-127.0.1.1-1796917102194:blk_1073741847_1023 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+4. BP-1423498699-127.0.1.1-1796917102194:blk_1073741848_1024 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+5. BP-1423498699-127.0.1.1-1796917102194:blk_1073741849_1025 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+6. BP-1423498699-127.0.1.1-1796917102194:blk_1073741850_1026 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+7. BP-1423498699-127.0.1.1-1796917102194:blk_1073741851_1027 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+8. BP-1423498699-127.0.1.1-1796917102194:blk_1073741852_1028 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+9. BP-1423498699-127.0.1.1-1796917102194:blk_1073741853_1029 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+10. BP-1423498699-127.0.1.1-1796917102194:blk_1073741854_1030 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+11. BP-1423498699-127.0.1.1-1796917102194:blk_1073741855_1031 len=33554432 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+12. BP-1423498699-127.0.1.1-1796917102194:blk_1073741856_1032 len=17826313 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-258d2761-adc0-4359-8fa1-b97adfff88db,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			1
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	1052453501 B
+ Total files:	3
+ Total blocks (validated):	32 (avg. block size 32889171 B)
+ Minimally replicated blocks:	32 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	9 (28.125 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		9 (21.95122 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Fri Dec 11 00:53:46 IST 2026 in 13 milliseconds
+
+
+The filesystem under path '/user/root/n6_bike/raw' is HEALTHY
