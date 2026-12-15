@@ -1,0 +1,96 @@
+original_id	canonical_id	station_name	start_records	end_records	total_records	validation_criteria
+3113.1	3113.10	Stratford Rd & Beverley Rd	201	0	201	trailing_zero_string_pad_same_station
+3391.1	3391.10	E 34 St & Linden Blvd	23	13	36	trailing_zero_string_pad_same_station
+3423.1	3423.10	Clarkson Ave & E 40 St	42	0	42	trailing_zero_string_pad_same_station
+3576.1	3576.10	Rutland Rd & Brooklyn Ave	621	627	1248	trailing_zero_string_pad_same_station
+3593.1	3593.10	Flatbush Ave & Lincoln Rd	2771	2830	5601	trailing_zero_string_pad_same_station
+3776.1	3776.10	McKeever Pl & Sullivan Pl	206	0	206	trailing_zero_string_pad_same_station
+3834.1	3834.10	6 St & 7 Ave	1684	1490	3174	trailing_zero_string_pad_same_station
+3981.1	3981.10	Dwight St & Van Dyke St	291	203	494	trailing_zero_string_pad_same_station
+4095.1	4095.10	Van Brunt St & Van Dyke St	643	32	675	trailing_zero_string_pad_same_station
+4110.1	4110.10	3 St & Hoyt St	684	0	684	trailing_zero_string_pad_same_station
+4129.1	4129.10	Herkimer St & Eastern Pkwy	68	29	97	trailing_zero_string_pad_same_station
+4137.1	4137.10	Coffey St & Conover St	368	200	568	trailing_zero_string_pad_same_station
+4157.1	4157.10	Bergen St & Vanderbilt Ave	3103	405	3508	trailing_zero_string_pad_same_station
+4181.1	4181.10	Brevoort Pl & Bedford Ave	573	627	1200	trailing_zero_string_pad_same_station
+4249.1	4249.10	St Marks Pl & 4 Ave	803	94	897	trailing_zero_string_pad_same_station
+4366.1	4366.10	Decatur St & Saratoga Ave	242	251	493	trailing_zero_string_pad_same_station
+4404.1	4404.10	Bond St & Bergen St	1082	961	2043	trailing_zero_string_pad_same_station
+4416.1	4416.10	Madison St & Malcolm X Blvd	494	0	494	trailing_zero_string_pad_same_station
+4432.1	4432.10	Central Ave & Decatur St	214	0	214	trailing_zero_string_pad_same_station
+4455.1	4455.10	Congress St & Clinton St	1312	1085	2397	trailing_zero_string_pad_same_station
+4479.1	4479.10	Schermerhorn St & Hoyt St	2828	0	2828	trailing_zero_string_pad_same_station
+4483.1	4483.10	Broadway & Madison St	756	0	756	trailing_zero_string_pad_same_station
+4632.1	4632.10	Central Ave & Woodbine St	750	0	750	trailing_zero_string_pad_same_station
+4798.1	4798.10	Stephen St & Seneca Ave	79	35	114	trailing_zero_string_pad_same_station
+4821.1	4821.10	Adams St & Prospect St	1019	636	1655	trailing_zero_string_pad_same_station
+4912.1	4912.10	Catalpa Ave & Woodward Ave	403	9	412	trailing_zero_string_pad_same_station
+4994.1	4994.10	Onderdonk Ave & Gates Ave	350	225	575	trailing_zero_string_pad_same_station
+5024.1	5024.10	Water St & Fletcher St	1384	0	1384	trailing_zero_string_pad_same_station
+5065.1	5065.10	Maiden Ln & Pearl St	1284	0	1284	trailing_zero_string_pad_same_station
+5137.1	5137.10	Spruce St & Nassau St	1937	281	2218	trailing_zero_string_pad_same_station
+5235.1	5235.10	Driggs Ave & S 2 St	1676	274	1950	trailing_zero_string_pad_same_station
+5247.1	5247.10	Reade St & Broadway	1195	616	1811	trailing_zero_string_pad_same_station
+5332.1	5332.10	Jackson St & Leonard St	697	3	700	trailing_zero_string_pad_same_station
+5342.1	5342.10	Allen St & Hester St	2965	4415	7380	trailing_zero_string_pad_same_station
+5359.1	5359.10	Hudson St & Reade St	2013	0	2013	trailing_zero_string_pad_same_station
+5379.1	5379.10	N 6 St & Bedford Ave	3431	0	3431	trailing_zero_string_pad_same_station
+5430.1	5430.10	6 Ave & Walker St	1011	0	1011	trailing_zero_string_pad_same_station
+5470.1	5470.10	Greenwich St & Hubert St	2297	0	2297	trailing_zero_string_pad_same_station
+5506.1	5506.10	Ave D & E 8 St	1454	0	1454	trailing_zero_string_pad_same_station
+5553.1	5553.10	E 2 St & Ave A	2870	0	2870	trailing_zero_string_pad_same_station
+5669.1	5669.10	St Marks Pl & 2 Ave	3067	2047	5114	trailing_zero_string_pad_same_station
+5779.1	5779.10	E 14 St & 1 Ave	3742	599	4341	trailing_zero_string_pad_same_station
+5785.1	5785.10	Kent St & McGuinness Blvd	522	559	1081	trailing_zero_string_pad_same_station
+5854.1	5854.10	Stuyvesant Walk & 1 Ave Loop	217	223	440	trailing_zero_string_pad_same_station
+5872.1	5872.10	E 9 St & 5 Ave	2538	3692	6230	trailing_zero_string_pad_same_station
+5997.1	5997.10	W 12 St & Hudson St	2771	0	2771	trailing_zero_string_pad_same_station
+6098.1	6098.10	Broadway & E 21 St	4992	392	5384	trailing_zero_string_pad_same_station
+6242.1	6242.10	51 St & 43 Ave	440	0	440	trailing_zero_string_pad_same_station
+6313.1	6313.10	Lexington Ave & E 36 St	2696	0	2696	trailing_zero_string_pad_same_station
+6364.1	6364.10	6 Ave & W 34 St	4721	4560	9281	trailing_zero_string_pad_same_station
+6365.1	6365.10	79 St & 37 Ave	442	343	785	trailing_zero_string_pad_same_station
+6380.1	6380.10	39 Ave & 99 St	118	0	118	trailing_zero_string_pad_same_station
+6432.1	6432.10	E 41 St & Madison Ave (SE corner)	4473	0	4473	trailing_zero_string_pad_same_station
+6498.1	6498.10	E 47 St & 2 Ave	3190	0	3190	trailing_zero_string_pad_same_station
+6596.1	6596.10	34 Ave & 45 St	341	456	797	trailing_zero_string_pad_same_station
+6659.1	6659.10	E 50 St & Park Ave	1477	0	1477	trailing_zero_string_pad_same_station
+6723.1	6723.10	E 58 St & 1 Ave (NW Corner)	2702	1438	4140	trailing_zero_string_pad_same_station
+6740.1	6740.10	W 51 St & 6 Ave	3121	0	3121	trailing_zero_string_pad_same_station
+6789.2	6789.20	31 St & Broadway	841	1148	1989	trailing_zero_string_pad_same_station
+6839.1	6839.10	Grand Army Plaza & Central Park S	4372	3691	8063	trailing_zero_string_pad_same_station
+6869.1	6869.10	Gillmore St & 27 Ave	31	49	80	trailing_zero_string_pad_same_station
+6893.1	6893.10	31 Ave & Crescent St	819	765	1584	trailing_zero_string_pad_same_station
+6923.2	6923.20	31 St & Newtown Ave	2060	0	2060	trailing_zero_string_pad_same_station
+6948.1	6948.10	Broadway & W 58 St	7949	2163	10112	trailing_zero_string_pad_same_station
+6960.1	6960.10	3 Ave & E 71 St	1153	727	1880	trailing_zero_string_pad_same_station
+7111.1	7111.10	36 St & Ditmars Blvd	460	0	460	trailing_zero_string_pad_same_station
+7152.1	7152.10	24 Ave & 26 St	574	782	1356	trailing_zero_string_pad_same_station
+7154.1	7154.10	3 Ave & E 81 St	1956	2556	4512	trailing_zero_string_pad_same_station
+7188.1	7188.10	E 81 St & Park Ave	1371	1147	2518	trailing_zero_string_pad_same_station
+7230.1	7230.10	W 74 St & Columbus Ave	2136	672	2808	trailing_zero_string_pad_same_station
+7265.1	7265.10	E 89 St & 3 Ave	2047	956	3003	trailing_zero_string_pad_same_station
+7293.1	7293.10	E 88 St & Park Ave	2106	0	2106	trailing_zero_string_pad_same_station
+7360.1	7360.10	Amsterdam Ave & W 82 St	3578	450	4028	trailing_zero_string_pad_same_station
+7386.1	7386.10	2 Ave & E 99 St	716	489	1205	trailing_zero_string_pad_same_station
+7388.1	7388.10	Riverside Dr & W 82 St	2221	0	2221	trailing_zero_string_pad_same_station
+7627.1	7627.10	Lenox Ave & W 115 St	848	729	1577	trailing_zero_string_pad_same_station
+7669.1	7669.10	E 138 St & Cypress Ave	306	0	306	trailing_zero_string_pad_same_station
+7756.1	7756.10	St Nicholas Ave & W 126 St	1942	829	2771	trailing_zero_string_pad_same_station
+7781.1	7781.10	E 142 St & 3 Ave	386	0	386	trailing_zero_string_pad_same_station
+7835.1	7835.10	St Ann's Ave & Westchester Ave	232	0	232	trailing_zero_string_pad_same_station
+7837.3	7837.30	St Nicholas Ave & W 134 St	740	0	740	trailing_zero_string_pad_same_station
+7849.1	7849.10	Longwood Ave & Southern Blvd	203	72	275	trailing_zero_string_pad_same_station
+7888.1	7888.10	Dawson St & Intervale Ave	37	0	37	trailing_zero_string_pad_same_station
+7910.1	7910.10	Lenox Ave & W 146 St	307	5	312	trailing_zero_string_pad_same_station
+7932.1	7932.10	W 144 St & Adam Clayton Powell Blvd	498	670	1168	trailing_zero_string_pad_same_station
+7948.1	7948.10	Intervale Ave & Westchester Ave	208	9	217	trailing_zero_string_pad_same_station
+8049.1	8049.10	Convent Ave & W 151 St	171	0	171	trailing_zero_string_pad_same_station
+8104.1	8104.10	Amsterdam Ave & W 156 St	308	113	421	trailing_zero_string_pad_same_station
+8107.1	8107.10	Morris Ave & McClellan St	330	7	337	trailing_zero_string_pad_same_station
+8153.1	8153.10	W 163 St & Edgecombe Ave	130	0	130	trailing_zero_string_pad_same_station
+8249.1	8249.10	Walton Ave & E 171 St	445	36	481	trailing_zero_string_pad_same_station
+8358.1	8358.10	Cabrini Blvd & W 177 St	107	0	107	trailing_zero_string_pad_same_station
+8410.1	8410.10	E 182 St & Belmont Ave	65	0	65	trailing_zero_string_pad_same_station
+8416.1	8416.10	W 186 St & St Nicholas Ave	183	65	248	trailing_zero_string_pad_same_station
+8647.1	8647.10	W 211 St & 10 Ave	45	24	69	trailing_zero_string_pad_same_station
