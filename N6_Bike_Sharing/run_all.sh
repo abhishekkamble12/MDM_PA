@@ -16,7 +16,13 @@ if compgen -G "logs/*" > /dev/null; then
 fi
 echo "Backed up previous results and logs to $BACKUP_DIR"
 
-echo "=== 1. Preprocessing & Evidence-Based Station ID Normalization ==="
+echo "=== 1. Checking Datasets & Preprocessing ==="
+mkdir -p data/zips
+for m in 202401 202402 202403; do
+  if [[ ! -f "data/zips/${m}-citibike-tripdata.zip" ]]; then
+    curl -fL "https://s3.amazonaws.com/tripdata/${m}-citibike-tripdata.csv.zip" -o "data/zips/${m}-citibike-tripdata.zip"
+  fi
+done
 python3 preprocess.py | tee logs/preprocess.txt
 
 echo "=== 2. HDFS Upload, Block Size & Replication Verification ==="

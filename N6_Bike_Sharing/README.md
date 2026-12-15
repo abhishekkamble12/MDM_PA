@@ -17,7 +17,7 @@
 - `pig.sh` / `routes.pig`: Filters trips to 1–1440 minutes and computes top 20 start–end station pairs.
 - `hive.sh` / `hive_tables.sql` / `hive_queries.sql`: Creates `raw_trips` (`EXTERNAL_TABLE`), `trips` (partitioned Parquet), and `stations` (transactional ORC `MANAGED_TABLE` for Hive 4.2.1+), then runs analytical queries.
 - `charts.py`: Generates 5 Matplotlib PNG charts in `charts/`.
-- `validate.py`: Runs 8 automated numerical and station-normalization checks across MapReduce, Pig, and Hive outputs.
+- `validate.py`: Runs 14 automated numerical, station-normalization, HDFS, MapReduce, Pig, Hive, and chart consistency checks.
 - `SCREENSHOT_GUIDE.md`: Exact commands for capturing academic examination screenshots.
 
 ## Execution Notes

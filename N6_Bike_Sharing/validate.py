@@ -12,7 +12,7 @@ C = Path('charts')
 REQUIRED_RESULTS = [
     'mr_station_full.tsv', 'mr_station_sample.tsv',
     'mr_duration_full.tsv', 'mr_duration_sample.tsv',
-    'pig_top20.tsv', 'top_stations.tsv', 'hourly.tsv',
+    'pig_top20.tsv', 'hive_top20.tsv', 'top_stations.tsv', 'hourly.tsv',
     'rider_summary.tsv', 'durations.tsv', 'flows.tsv',
     'weekly.tsv', 'quality.tsv', 'station_normalization_audit.tsv',
 ]
@@ -151,7 +151,7 @@ def main():
     ht_log = L / 'hive_tables.log'
     if ht_log.exists():
         txt = ht_log.read_text(encoding='utf-8', errors='ignore')
-        has_managed = bool(re.search(r'Table Type:\s*MANAGED_TABLE', txt))
+        has_managed = bool(re.search(r'Table Type:\s*\|?\s*MANAGED_TABLE\b', txt))
         all_pass &= report('PASS' if has_managed else 'FAIL',
                            '11. Hive Managed Table Metadata', 'MANAGED_TABLE confirmed' if has_managed else 'MANAGED_TABLE not found in hive_tables.log')
     else:
@@ -174,7 +174,7 @@ def main():
     if mr_ok:
         for f in mr_logs:
             txt = (L / f).read_text(encoding='utf-8', errors='ignore')
-            if not (re.search(r'^real\s+[\d.]+', txt, re.M) and 'Map input records' in txt):
+            if not (re.search(r'^real\s+[\d.]+', txt, re.M) and 'Map input records' in txt and re.search(r'completed successfully|map 100% reduce 100%', txt)):
                 mr_ok = False
                 break
     all_pass &= report('PASS' if mr_ok else 'FAIL',
