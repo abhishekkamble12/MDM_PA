@@ -1,4 +1,6 @@
 USE n6_bike;
+SET hive.support.concurrency=true;
+SET hive.txn.manager=org.apache.hadoop.hive.ql.lockmgr.DbTxnManager;
 -- Q1 top stations, explicit JOIN, GROUP BY and aggregation.
 INSERT OVERWRITE DIRECTORY '${hivevar:BASE}/output/top_stations' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
 SELECT t.start_id,s.station_name,COUNT(*) AS trips FROM trips t JOIN stations s ON t.start_id=s.station_id GROUP BY t.start_id,s.station_name ORDER BY trips DESC,t.start_id LIMIT 20;
@@ -17,4 +19,4 @@ SELECT f.station_id,s.station_name,SUM(f.starts) AS starts,SUM(f.ends) AS ends,S
 INSERT OVERWRITE DIRECTORY '${hivevar:BASE}/output/weekly' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
 SELECT week_start,station_id,station_name,trips,RANK() OVER (PARTITION BY week_start ORDER BY trips DESC) AS station_rank FROM (SELECT DATE_SUB(NEXT_DAY(TO_DATE(t.started_at),'MON'),7) AS week_start,t.start_id AS station_id,s.station_name,COUNT(*) AS trips FROM trips t JOIN stations s ON t.start_id=s.station_id GROUP BY DATE_SUB(NEXT_DAY(TO_DATE(t.started_at),'MON'),7),t.start_id,s.station_name) w;
 INSERT OVERWRITE DIRECTORY '${hivevar:BASE}/output/quality' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
-SELECT source_month,COUNT(*) AS raw_rows,SUM(CASE WHEN end_ms-start_ms BETWEEN 60000 AND 86400000 THEN 1 ELSE 0 END) AS valid_rows,SUM(CASE WHEN start_id IS NULL OR start_id='' THEN 1 ELSE 0 END) AS missing_start,SUM(CASE WHEN end_id IS NULL OR end_id='' THEN 1 ELSE 0 END) AS missing_end FROM raw_trips GROUP BY source_month;
+SELECT source_month,COUNT(*) AS raw_rows,SUM(CASE WHEN end_ms-start_ms BETWEEN 60000 AND 86400000 THEN 1 ELSE 0 END) AS valid_rows,SUM(CASE WHEN start_id IS NULL OR start_id='' THEN 1 ELSE 0 END) AS missing_start,SUM(CASE WHEN end_id IS NULL OR end_id='' THEN 1 ELSE 0 END) AS missing_end,SUM(CASE WHEN (end_ms-start_ms BETWEEN 60000 AND 86400000) AND (start_id IS NULL OR start_id='') THEN 1 ELSE 0 END) AS valid_missing_start,SUM(CASE WHEN (end_ms-start_ms BETWEEN 60000 AND 86400000) AND (end_id IS NULL OR end_id='') THEN 1 ELSE 0 END) AS valid_missing_end FROM raw_trips GROUP BY source_month;

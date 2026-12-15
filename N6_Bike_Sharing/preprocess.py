@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Stream every CSV member, normalize station IDs, standardize to headerless TSV, and hash-sample 1%."""
+"""Stream every CSV member, perform evidence-based station ID normalization, standardize to headerless TSV, and hash-sample 1%."""
 import csv
 import hashlib
 import io
+import math
 import re
 import zipfile
 from collections import Counter, defaultdict
@@ -18,6 +19,7 @@ FIELDS = (
     'end_station_id', 'end_station_name', 'member_casual'
 )
 TRUNCATED_DEC_RE = re.compile(r'^\d+\.\d$')
+MAX_DISTANCE_METERS = 150.0
 
 
 def clean(s):
@@ -28,19 +30,101 @@ def parse(s):
     return datetime.fromisoformat(s).replace(tzinfo=TZ)
 
 
-def normalize_station_id(sid):
-    """Canonicalize trailing-zero-truncated decimal station IDs (e.g., '6948.1' -> '6948.10') as strings."""
-    if TRUNCATED_DEC_RE.fullmatch(sid):
-        return sid + '0'
-    return sid
+def haversine_m(lat1, lon1, lat2, lon2):
+    """Return great-circle distance in meters between two (lat, lon) points."""
+    r = 6371000.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+
+def build_station_mapping():
+    """First pass: collect station names and mean coordinates to confirm trailing-zero ID pairs."""
+    stats = defaultdict(lambda: {'names': Counter(), 'lat_sum': 0.0, 'lng_sum': 0.0, 'coord_n': 0, 'start_cnt': 0, 'end_cnt': 0})
+
+    for month in MONTHS:
+        archive = Path('data/zips') / f'{month}-citibike-tripdata.zip'
+        with zipfile.ZipFile(archive) as z:
+            for info in z.infolist():
+                if not info.filename.lower().endswith('.csv') or '__MACOSX' in info.filename or Path(info.filename).name.startswith('._'):
+                    continue
+                with z.open(info) as src:
+                    reader = csv.DictReader(io.TextIOWrapper(src, encoding='utf-8-sig', newline=''))
+                    reader.fieldnames = [x.strip().lower().replace(' ', '_') for x in reader.fieldnames]
+                    for row in reader:
+                        for prefix in ('start', 'end'):
+                            sid = clean(row.get(f'{prefix}_station_id'))
+                            if not sid:
+                                continue
+                            st = stats[sid]
+                            st[f'{prefix}_cnt'] += 1
+                            sname = clean(row.get(f'{prefix}_station_name'))
+                            if sname:
+                                st['names'][sname] += 1
+                            lat_s, lng_s = row.get(f'{prefix}_lat'), row.get(f'{prefix}_lng')
+                            if lat_s and lng_s:
+                                try:
+                                    st['lat_sum'] += float(lat_s)
+                                    st['lng_sum'] += float(lng_s)
+                                    st['coord_n'] += 1
+                                except ValueError:
+                                    pass
+
+    mapping = {}
+    audit_rows = []
+    for sid in sorted(stats):
+        if not TRUNCATED_DEC_RE.fullmatch(sid):
+            continue
+        cand = sid + '0'
+        src_st = stats[sid]
+        src_name = src_st['names'].most_common(1)[0][0] if src_st['names'] else ''
+        src_lat = src_st['lat_sum'] / src_st['coord_n'] if src_st['coord_n'] else None
+        src_lng = src_st['lng_sum'] / src_st['coord_n'] if src_st['coord_n'] else None
+        affected = src_st['start_cnt'] + src_st['end_cnt']
+
+        if cand not in stats:
+            audit_rows.append((sid, sid, src_name, f'{src_lat:.6f},{src_lng:.6f}' if src_lat else '', 'N/A', affected, 'UNRESOLVED_NO_CANDIDATE'))
+            continue
+
+        dst_st = stats[cand]
+        dst_name = dst_st['names'].most_common(1)[0][0] if dst_st['names'] else ''
+        dst_lat = dst_st['lat_sum'] / dst_st['coord_n'] if dst_st['coord_n'] else None
+        dst_lng = dst_st['lng_sum'] / dst_st['coord_n'] if dst_st['coord_n'] else None
+
+        dist_m = haversine_m(src_lat, src_lng, dst_lat, dst_lng) if (src_lat is not None and dst_lat is not None) else None
+        same_name = (src_name == dst_name) and bool(src_name)
+        within_tol = (dist_m is not None and dist_m <= MAX_DISTANCE_METERS)
+
+        if same_name and within_tol:
+            mapping[sid] = cand
+            decision = 'MERGED_CONFIRMED'
+        else:
+            decision = 'AMBIGUOUS_PRESERVED'
+
+        coord_ev = f'({src_lat:.5f},{src_lng:.5f}) vs ({dst_lat:.5f},{dst_lng:.5f})' if dist_m is not None else 'MISSING_COORDS'
+        dist_str = f'{dist_m:.2f}m' if dist_m is not None else 'N/A'
+        audit_rows.append((sid, mapping.get(sid, sid), src_name, coord_ev, dist_str, affected, decision))
+
+    return mapping, audit_rows
 
 
 def main():
     for folder in ('data/full', 'data/sample', 'results'):
         Path(folder).mkdir(parents=True, exist_ok=True)
 
-    # Track normalized station IDs for the audit file
-    audit = defaultdict(lambda: {'canonical': '', 'names': Counter(), 'start_cnt': 0, 'end_cnt': 0})
+    mapping, audit_rows = build_station_mapping()
+
+    audit_path = Path('results/station_normalization_audit.tsv')
+    with open(audit_path, 'w', encoding='utf-8', newline='') as af:
+        af.write('original_id\tcanonical_id\tstation_name\tcoordinate_evidence\tdistance\taffected_records\tmapping_decision\n')
+        for row in audit_rows:
+            af.write('\t'.join(map(str, row)) + '\n')
+
+    merged_cnt = sum(1 for r in audit_rows if r[6] == 'MERGED_CONFIRMED')
+    unresolved_cnt = sum(1 for r in audit_rows if r[6] != 'MERGED_CONFIRMED')
+    print(f'Station audit: {merged_cnt} MERGED_CONFIRMED, {unresolved_cnt} unresolved/ambiguous -> {audit_path}', flush=True)
 
     for month in MONTHS:
         archive = Path('data/zips') / f'{month}-citibike-tripdata.zip'
@@ -67,27 +151,13 @@ def main():
                             counts['rejected_schema'] += 1
                             continue
 
-                        orig_start, orig_end = v[3], v[5]
-                        norm_start = normalize_station_id(orig_start)
-                        norm_end = normalize_station_id(orig_end)
-
-                        if norm_start != orig_start:
+                        if v[3] in mapping:
+                            v[3] = mapping[v[3]]
                             counts['normalized_start_ids'] += 1
-                            rec = audit[orig_start]
-                            rec['canonical'] = norm_start
-                            if v[4]:
-                                rec['names'][v[4]] += 1
-                            rec['start_cnt'] += 1
-
-                        if norm_end != orig_end:
+                        if v[5] in mapping:
+                            v[5] = mapping[v[5]]
                             counts['normalized_end_ids'] += 1
-                            rec = audit[orig_end]
-                            rec['canonical'] = norm_end
-                            if v[6]:
-                                rec['names'][v[6]] += 1
-                            rec['end_cnt'] += 1
 
-                        v[3], v[5] = norm_start, norm_end
                         v[1] = a.strftime('%Y-%m-%d %H:%M:%S')
                         v[2] = b.strftime('%Y-%m-%d %H:%M:%S')
                         v[7] = v[7].lower()
@@ -99,16 +169,6 @@ def main():
                             sample.write(line)
                             counts['sample'] += 1
         print(month, dict(counts), flush=True)
-
-    audit_path = Path('results/station_normalization_audit.tsv')
-    with open(audit_path, 'w', encoding='utf-8', newline='') as af:
-        af.write('original_id\tcanonical_id\tstation_name\tstart_records\tend_records\ttotal_records\tvalidation_criteria\n')
-        for orig_id in sorted(audit):
-            rec = audit[orig_id]
-            top_name = rec['names'].most_common(1)[0][0] if rec['names'] else ''
-            total = rec['start_cnt'] + rec['end_cnt']
-            af.write(f"{orig_id}\t{rec['canonical']}\t{top_name}\t{rec['start_cnt']}\t{rec['end_cnt']}\t{total}\ttrailing_zero_string_pad_same_station\n")
-    print(f'Wrote {len(audit)} normalized station IDs to {audit_path}', flush=True)
 
 
 if __name__ == '__main__':

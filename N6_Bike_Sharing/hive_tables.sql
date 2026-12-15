@@ -63,7 +63,7 @@ CREATE TABLE stations (
 STORED AS ORC
 TBLPROPERTIES ('transactional'='true');
 
-INSERT OVERWRITE TABLE stations
+INSERT INTO TABLE stations
 SELECT station_id, MAX(station_name)
 FROM (
     SELECT start_id AS station_id, start_name AS station_name FROM trips
