@@ -9,7 +9,7 @@ if [[ -n ${HIVE_JDBC_URL:-} ]]; then cli=(beeline -u "$HIVE_JDBC_URL"); fi
 for f in hive_tables hive_queries; do
   "${cli[@]}" --hivevar BASE="$BASE" < "$f.sql" 2>&1 | tee "logs/$f.log"
 done
-for d in top_stations hourly rider_summary durations flows weekly quality; do
+for d in top_stations hourly rider_summary durations flows weekly quality hive_top20; do
   rm -f "results/$d.tsv"
   hdfs dfs -getmerge "$BASE/output/$d" "results/$d.tsv"
 done

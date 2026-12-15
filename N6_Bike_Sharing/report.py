@@ -17,10 +17,15 @@ def table(df):
 def load(n,c): return pd.read_csv(R/(n+'.tsv'),sep='\t',header=None,names=c,dtype={'ID':str,'Start ID':str,'End ID':str})
 def image(path):
     i=Image(str(path)); scale=min((A4[0]-88)/i.imageWidth, (A4[1]-150)/i.imageHeight,1); i.drawWidth=i.imageWidth*scale; i.drawHeight=i.imageHeight*scale; story.append(i); story.append(Spacer(1,8))
-p('N6 | Bike Sharing Demand Analysis','Title'); p('Hadoop HDFS, MapReduce, Pig and Hive | NYC, January–March 2024','Heading2'); p('Group members / roll numbers: [Complete before submission]'); p('Course / faculty / date: [Complete before submission]')
+p('N6 | Bike Sharing Demand Analysis','Title'); p('Hadoop HDFS, MapReduce, Pig and Hive | NYC, January–March 2024','Heading2'); p('Group 9 | Category: NON-CE | Problem Statement: N6 — Bike Sharing Demand'); table(pd.DataFrame([('Jarad Atharv Bhagvat','202301070004'),('Machale Suraj Satish','202301070018'),('Abhishek Kamble','202301070020'),('Golait Rajiv','202301070022')],columns=['Student Name','PRN']))
 h('1. Objective and methodology'); p('Identify high-demand stations, weekday peaks, rider differences, duration distribution and net station bike flows. Normalize all CSV archive members; stage data and a deterministic 1% sample on HDFS; calculate station counts and hourly mean duration using two Streaming jobs; clean and rank routes using Pig; store valid rides in partitioned Hive Parquet; query and visualize actual outputs.')
 h('2. Dataset and validation'); p('Citi Bike System Data, NYC trip histories, January–March 2024. https://citibikenyc.com/system-data'); p('Archives: https://s3.amazonaws.com/tripdata/202401-citibike-tripdata.csv.zip ; 202402-citibike-tripdata.csv.zip ; 202403-citibike-tripdata.csv.zip (same bucket). Record actual download date.')
-q=load('quality',['Month','Input','Valid duration','Missing start','Missing end']); table(q.sort_values('Month')); p('Missing endpoint counts are measured before duration filtering. Station analyses omit unknown IDs; hourly analysis retains them. Duration range is 1 to 1,440 minutes inclusive.')
+q=load('quality',['Month','Input','Valid duration','Missing start','Missing end','Valid miss start','Valid miss end']); table(q.sort_values('Month')); p('Missing endpoint counts are measured both before and after duration filtering (1 to 1,440 minutes inclusive). Station analyses omit unknown IDs; hourly analysis retains them.')
+audit_path=R/'station_normalization_audit.tsv'
+if audit_path.exists():
+    aud=pd.read_csv(audit_path,sep='\t')
+    merged=int((aud['mapping_decision']=='MERGED_CONFIRMED').sum())
+    p(f'Station ID Normalization: Evidence-based string normalization compared trailing-zero-truncated IDs against full-precision candidates using exact station name match and haversine coordinate distance (<= 150 m). Confirmed merges: {merged} station IDs.')
 h('3. Hadoop and Pig implementation'); p('HDFS directories: raw, sample, output, warehouse. Upload requested 32 MiB blocks; replication changed from 1 to 2 and restored to 1. Verify actual metadata and fsck from logs. On a single DataNode, replication 2 is only a requested replication factor. MapReduce uses sum/count combiners and duration validation counters. Pig uses LOAD, FOREACH, FILTER, GROUP, ORDER, LIMIT and built-in functions.')
 h('4. Scale test'); rows=[]
 for job in ['station','duration']:
@@ -30,7 +35,7 @@ for job in ['station','duration']:
             m=re.findall(re.escape(name)+r'\s*=\s*([\d,]+)',log); values.append(m[-1] if m else 'Not found')
         t=re.findall(r'^real\s+([\d.]+)',log,re.M); rows.append([job,scale,t[-1] if t else 'Not found']+values)
 table(pd.DataFrame(rows,columns=['Job','Scale','Seconds','Map in','Map out','Reduce in','Reduce out'])); p('Elapsed seconds are wall-clock job runtime including overhead. Compare each job with its own sample run. If a counter is missing, consult YARN and fill in before submission.')
-h('5. Hive and analytical findings'); p('External TSV raw_trips, managed Parquet trips partitioned by start month, managed ORC stations. Station dimension joins use station ID. Weekly demand uses Monday-start weeks and RANK with ties.')
+h('5. Hive and analytical findings'); p('External TSV raw_trips (EXTERNAL_TABLE), partitioned Parquet trips (partitioned by start month including 2023-12 for late-Dec trips ending in Jan 2024), and genuine ACID transactional ORC MANAGED_TABLE stations. Station dimension joins use normalized string station IDs. Weekly demand uses Monday-start weeks and RANK with ties.')
 h('Q1. Top 20 departure stations'); top=load('top_stations',['ID','Station','Trips']).sort_values('Trips',ascending=False); table(top); p(f"Highest observed departure count: {top.iloc[0]['Station']} ({int(top.iloc[0]['Trips']):,} trips).")
 h('Q2. Rider differences'); r=load('rider_summary',['Rider','Trips','Mean minutes']); r['Share %']=(100*r.Trips/r.Trips.sum()).round(2); r['Mean minutes']=r['Mean minutes'].round(2); table(r); p('Compare the observed rider shares and mean durations. The hourly chart shows the difference in weekday demand profiles.')
 h('Q3. Weekday commute peaks'); w=load('hourly',['Day','Hour','Members','Casual']); w=w[w.Day=='weekday'].copy(); w['Total']=w.Members+w.Casual

@@ -121,23 +121,31 @@ def main():
     else:
         all_pass &= report('FAIL', '8. Aggregate Station Imbalance Reconciliation', 'missing flows.tsv or quality.tsv')
 
-    # 9. Confirmed station ID normalization
-    if flows is not None:
-        ids = set(flows['id'].dropna())
-        unresolved = [sid for sid in ids if re.fullmatch(r'\d+\.\d', sid) and (sid + '0') in ids]
-        all_pass &= report('PASS' if len(unresolved) == 0 else 'FAIL',
-                           '9. Confirmed Station ID Normalization', f'unresolved_pairs={len(unresolved)}')
+    # 9. Confirmed station ID normalization against audit
+    audit_path = R / 'station_normalization_audit.tsv'
+    if flows is not None and audit_path.exists():
+        aud = pd.read_csv(audit_path, sep='\t', dtype={'original_id': str, 'canonical_id': str})
+        if 'mapping_decision' not in aud.columns:
+            all_pass &= report('FAIL', '9. Confirmed Station ID Normalization', 'outdated station_normalization_audit.tsv (rerun preprocess.py)')
+        else:
+            confirmed_orig = set(aud.loc[aud['mapping_decision'] == 'MERGED_CONFIRMED', 'original_id'].dropna())
+            flow_ids = set(flows['id'].dropna())
+            leaked = confirmed_orig & flow_ids
+            all_pass &= report('PASS' if not leaked else 'FAIL',
+                               '9. Confirmed Station ID Normalization', f'confirmed={len(confirmed_orig)}, leaked_in_flows={len(leaked)}')
     else:
-        all_pass &= report('FAIL', '9. Confirmed Station ID Normalization', 'missing flows.tsv')
+        all_pass &= report('FAIL', '9. Confirmed Station ID Normalization', 'missing flows.tsv or station_normalization_audit.tsv')
 
-    # 10. Pig top-20 route verification
-    if pig_top20 is not None and len(pig_top20) == 20:
-        pig_ids = set(pig_top20['sid'].dropna()) | set(pig_top20['eid'].dropna())
-        bad_pig = [sid for sid in pig_ids if re.fullmatch(r'\d+\.\d', sid)]
-        all_pass &= report('PASS' if not bad_pig else 'FAIL',
-                           '10. Pig Top-20 Route Verification', f'rows={len(pig_top20)}, unnormalized_ids={len(bad_pig)}')
+    # 10. Pig vs Hive top-20 route verification
+    hive_top20 = load('hive_top20', ['sid', 'eid', 'start_name', 'end_name', 'trips'])
+    if pig_top20 is not None and hive_top20 is not None and len(pig_top20) == 20 and len(hive_top20) == 20:
+        p_pairs = list(zip(pig_top20['sid'], pig_top20['eid'], pig_top20['trips']))
+        h_pairs = list(zip(hive_top20['sid'], hive_top20['eid'], hive_top20['trips']))
+        match = (p_pairs == h_pairs)
+        all_pass &= report('PASS' if match else 'FAIL',
+                           '10. Pig vs Hive Top-20 Route Verification', f'exact_match={match}, rows=20')
     else:
-        all_pass &= report('FAIL', '10. Pig Top-20 Route Verification', 'missing or incomplete pig_top20.tsv')
+        all_pass &= report('FAIL', '10. Pig vs Hive Top-20 Route Verification', 'missing or incomplete pig_top20.tsv / hive_top20.tsv')
 
     # 11. Actual Hive managed-table metadata
     ht_log = L / 'hive_tables.log'
@@ -153,16 +161,24 @@ def main():
     hdfs_logs = ['hdfs_ls.txt', 'block_size.txt', 'replication.txt', 'fsck_final.txt']
     hdfs_ok = all((L / f).exists() for f in hdfs_logs)
     if hdfs_ok:
-        fsck_txt = (L / 'fsck_final.txt').read_text(encoding='utf-8', errors='ignore')
-        hdfs_ok = 'HEALTHY' in fsck_txt
+        fsck_ok = 'HEALTHY' in (L / 'fsck_final.txt').read_text(encoding='utf-8', errors='ignore')
+        blk_ok = '33554432' in (L / 'block_size.txt').read_text(encoding='utf-8', errors='ignore')
+        rep_ok = '2' in (L / 'replication.txt').read_text(encoding='utf-8', errors='ignore')
+        hdfs_ok = fsck_ok and blk_ok and rep_ok
     all_pass &= report('PASS' if hdfs_ok else 'FAIL',
-                       '12. HDFS Mandatory Requirements', 'all 4 HDFS logs present & HEALTHY' if hdfs_ok else 'missing or unhealthy HDFS logs')
+                       '12. HDFS Mandatory Requirements', 'block_size=33554432, replication, & HEALTHY fsck' if hdfs_ok else 'missing or incomplete HDFS evidence')
 
     # 13. Sample vs full execution evidence
     mr_logs = ['mr_station_sample.log', 'mr_station_full.log', 'mr_duration_sample.log', 'mr_duration_full.log']
     mr_ok = all((L / f).exists() for f in mr_logs)
+    if mr_ok:
+        for f in mr_logs:
+            txt = (L / f).read_text(encoding='utf-8', errors='ignore')
+            if not (re.search(r'^real\s+[\d.]+', txt, re.M) and 'Map input records' in txt):
+                mr_ok = False
+                break
     all_pass &= report('PASS' if mr_ok else 'FAIL',
-                       '13. Sample vs Full Execution Evidence', 'all 4 MapReduce logs present' if mr_ok else 'missing MapReduce logs')
+                       '13. Sample vs Full Execution Evidence', 'all 4 MapReduce logs have timings & counters' if mr_ok else 'missing MapReduce logs, timings, or counters')
 
     # 14. Chart source consistency
     charts = ['01_top_stations.png', '02_weekday_demand.png', '03_ride_duration.png', '04_station_flows.png', '05_rider_types.png']

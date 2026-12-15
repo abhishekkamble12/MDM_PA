@@ -66,9 +66,11 @@ def build_station_mapping():
                             lat_s, lng_s = row.get(f'{prefix}_lat'), row.get(f'{prefix}_lng')
                             if lat_s and lng_s:
                                 try:
-                                    st['lat_sum'] += float(lat_s)
-                                    st['lng_sum'] += float(lng_s)
-                                    st['coord_n'] += 1
+                                    lat_v, lng_v = float(lat_s), float(lng_s)
+                                    if math.isfinite(lat_v) and math.isfinite(lng_v) and 39.0 <= lat_v <= 42.0 and -75.5 <= lng_v <= -72.5:
+                                        st['lat_sum'] += lat_v
+                                        st['lng_sum'] += lng_v
+                                        st['coord_n'] += 1
                                 except ValueError:
                                     pass
 
